@@ -1,0 +1,10 @@
+name: Build
+
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  build:
+    uses: Remappr/firmware/.github/workflows/build-user-config.yml@main
+    with:
+      mode: json          # json: path is a device.json. bundle: path is the folder holding build.json
+      path: device.json
