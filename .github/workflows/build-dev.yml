@@ -1,0 +1,15 @@
+name: Build (firmware dev)
+
+# Builds device.json against firmware's next release, so the template catches
+# breakage early. Runs only in Remappr/device-template; delete this file in your
+# copy if you like. Its own file so a bad firmware ref here cannot stop Build.
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  build:
+    if: github.repository == 'Remappr/device-template'
+    uses: Remappr/firmware/.github/workflows/build-user-config.yml@dev
+    with:
+      mode: json
+      path: device.json
+      firmware_ref: dev   # keep equal to the ref after @
