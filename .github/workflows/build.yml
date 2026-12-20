@@ -3,8 +3,19 @@ name: Build
 on: [push, pull_request, workflow_dispatch]
 
 jobs:
+  # Your firmware build: released Remappr firmware.
   build:
     uses: Remappr/firmware/.github/workflows/build-user-config.yml@main
     with:
       mode: json          # json: path is a device.json. bundle: path is the folder holding build.json
       path: device.json
+
+  # Firmware's next release, so the template catches breakage early. Runs only in
+  # Remappr/device-template; delete this job in your copy if you like.
+  build-dev:
+    if: github.repository == 'Remappr/device-template'
+    uses: Remappr/firmware/.github/workflows/build-user-config.yml@dev
+    with:
+      mode: json
+      path: device.json
+      firmware_ref: dev   # keep equal to the ref after @
